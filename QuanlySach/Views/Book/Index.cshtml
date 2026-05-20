@@ -1,0 +1,83 @@
+﻿@model IEnumerable<QuanLySach.Models.Book>
+
+@{
+    ViewData["Title"] = "Trang Chủ - Quản Lý Sách";
+    var categories = ViewBag.Categories as List<QuanLySach.Models.Category>;
+    var selectedCat = ViewBag.SelectedCategory as int?;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <h4 class="fw-bold border-bottom pb-2">Chủ đề</h4>
+            <div class="list-group">
+                <a asp-action="Index" asp-route-categoryId=""
+                       class="list-group-item list-group-item-action @(selectedCat == null ? "active" : "")">
+                    Tất cả sách
+                </a>
+                @if (categories != null)
+                {
+                    foreach (var cat in categories)
+                    {
+                        <a asp-action="Index" asp-route-categoryId="@cat.CategoryId"
+                               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center @(selectedCat == cat.CategoryId ? "active" : "")">
+                            @cat.CategoryName
+                            <span class="badge bg-secondary rounded-pill">@cat.Books?.Count</span>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fw-bold text-primary mb-0">Danh Sách Sản Phẩm</h3>
+                
+                <a asp-action="Create" class="btn btn-primary fw-bold">
+                    <i class="bi bi-plus-circle"></i> Thêm Sách Mới
+                </a>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm">
+                                <div class="text-center p-2" style="background: #f8f9fa; height: 250px; display: flex; align-items: center; justify-content: center;">
+                                    @if (!string.IsNullOrEmpty(item.Image))
+                                    {
+                                        <img src="~/Content/ImageBooks/@item.Image" class="img-fluid rounded shadow-sm" style="max-height: 100%; max-width: 100%; object-fit: contain;" alt="@item.Title" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-secondary text-white p-4 rounded">Không có ảnh</div>
+                                    }
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold text-truncate">@item.Title</h5>
+                                    <p class="card-text text-muted small mb-1">Tác giả: @item.Author</p>
+                                    <p class="card-text text-muted small mb-2">Thể loại: @item.Category?.CategoryName</p>
+                                    <h6 class="text-danger fw-bold">@item.Price.ToString("#,##0") VND</h6>
+                                </div>
+                                
+                                <div class="card-footer bg-white border-0 d-flex justify-content-between gap-1">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm flex-fill">Chi tiết</a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm flex-fill">Sửa</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm flex-fill">Xóa</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted fs-5">Không tìm thấy cuốn sách nào thuộc chủ đề này.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

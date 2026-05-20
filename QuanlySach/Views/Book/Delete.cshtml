@@ -1,0 +1,28 @@
+﻿@model QuanLySach.Models.Book
+
+@{
+    ViewData["Title"] = "Xác nhận xóa sách";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger shadow-sm p-4" style="max-width: 550px; margin: 0 auto;">
+        <h3 class="text-danger fw-bold border-bottom pb-2 mb-3">XÁC NHẬN XÓA SÁCH?</h3>
+        <p class="text-muted">Bạn có chắc chắn muốn xóa vĩnh viễn cuốn sách này không? Thao tác này không thể hoàn tác.</p>
+        
+        <div class="bg-light p-3 rounded mb-4">
+            <p class="mb-2"><strong>Tên sách:</strong> @Model.Title</p>
+            <p class="mb-2"><strong>Tác giả:</strong> @Model.Author</p>
+            <p class="mb-2"><strong>Thể loại:</strong> @Model.Category?.CategoryName</p>
+            <p class="mb-0"><strong>Giá bán:</strong> @Model.Price.ToString("#,##0") VND</p>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger px-4">Xóa ngay</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">Hủy bỏ</a>
+            </div>
+        </form>
+    </div>
+</div>

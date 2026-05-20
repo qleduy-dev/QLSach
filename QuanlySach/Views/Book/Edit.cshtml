@@ -1,0 +1,72 @@
+﻿@model QuanLySach.Models.Book
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Sách";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="text-warning fw-bold border-bottom pb-2 mb-3">CHỈNH SỬA THÔNG TIN SÁCH</h3>
+        
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <input type="hidden" asp-for="Id" />
+            
+            <input type="hidden" asp-for="Image" />
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label fw-bold">Tên sách</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Author" class="form-label fw-bold">Tác giả</label>
+                <input asp-for="Author" class="form-control" />
+                <span asp-validation-for="Author" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-bold">Giá bán (VND)</label>
+                <input asp-for="Price" type="number" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label fw-bold">Mô tả</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Thay đổi bìa sách (Nếu có)</label>
+                
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="mb-2">
+                        <img src="~/Content/ImageBooks/@Model.Image" style="max-height: 120px; object-fit: contain;" class="img-thumbnail d-block shadow-sm mb-1" alt="Bìa hiện tại" />
+                        <small class="text-muted">Ảnh hiện tại: <strong>@Model.Image</strong></small>
+                    </div>
+                }
+                
+                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label fw-bold">Chủ đề</label>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-warning px-4 text-white">Cập nhật</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
